@@ -1,0 +1,75 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.3s var(--ease-out);
+}
+.scrolled {
+  box-shadow: 0 6px 24px -12px rgba(11, 21, 48, 0.25);
+}
+.bar {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.home {
+  display: block;
+  padding-block: 0.5rem;
+}
+.logo {
+  /* the logo file is a wide wordmark (about 9.4 : 1) */
+  height: clamp(15px, 0.55rem + 1.5vw, 30px);
+  width: auto;
+  animation: in 0.9s var(--ease-out) both;
+}
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* language switch: EN · PT · FR */
+.langs {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px;
+  animation: in 0.9s 0.15s var(--ease-out) both;
+}
+.langs button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  min-width: 2.6rem;
+  min-height: 2.1rem;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(11, 21, 48, 0.6);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.langs button:hover {
+  color: var(--navy);
+}
+.langs .langOn {
+  background: var(--navy);
+  color: #fff;
+}
+.langs .langOn:hover {
+  color: #fff;
+}
+@media (max-width: 380px) {
+  .langs button {
+    min-width: 2.2rem;
+    padding: 0 0.4rem;
+  }
+}
