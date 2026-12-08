@@ -16,12 +16,18 @@ npm run preview    # serve dist/ locally
 
 ## Deploy
 
-Static site, any host works.
+Hosted on **GitHub Pages**. Every push to `main` rebuilds and publishes the site
+(`.github/workflows/deploy.yml`, takes about a minute). `public/CNAME` sets the domain to bravic.trade.
 
-- **Vercel**: import the repo, framework "Vite". `vercel.json` already rewrites all paths to `index.html`.
-- **Netlify**: build `npm run build`, publish `dist`. `public/_redirects` handles routing.
-- **Squarespace domain**: bravic.trade currently points at a Squarespace placeholder. After deploying, add the
-  host's DNS records (A / CNAME) in Squarespace → Domains → bravic.trade → DNS.
+DNS for bravic.trade is managed in Squarespace (Domains → bravic.trade → DNS):
+
+| Type  | Host | Data                 |
+|-------|------|----------------------|
+| A     | @    | 185.199.108.153      |
+| A     | @    | 185.199.109.153      |
+| A     | @    | 185.199.110.153      |
+| A     | @    | 185.199.111.153      |
+| CNAME | www  | azizchniti.github.io |
 
 ## The page
 
